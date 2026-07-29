@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block body_class %}home-background{% endblock %}
+
+{% block title %}Inicio — Company Analysis{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="py-5 text-center hero-section">
+    <div class="container">
+        <h1 class="fw-bold white-text">Company Analysis</h1>
+        <p class="white-text lead">
+            Datos financieros reales, métricas fundamentales y análisis completo para cada empresa.
+        </p>
+    </div>
+</section>
+
+<!-- EMPRESAS DESTACADAS -->
+<section class="container py-5">
+    <h2 class="mb-4 fw-semibold white-text">Empresas destacadas</h2>
+
+    <div class="row g-4">
+        {% for company in companies %}
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+
+
+
+                <div class="card-body">
+                    {% if company.logo %}
+                    <img src="{{ company.logo }}" class="card-img-top" style="height: 24px; object-fit: contain;">
+                    {% else %}
+                    <div class="text-center py-5 text-muted">Sin logo</div>
+                    {% endif %}
+                    <h5 class="card-title">{{ company.name }}</h5>
+                    <p class="text-muted small">{{ company.sector or "Sector desconocido" }}</p>
+
+                    <a href="/company/{{ company.id }}" class="btn btn-outline-primary btn-sm mt-2">
+                        Ver detalles
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!--Funcionalidades-->
+<section class="py-5">
+    <div class="container text-center">
+        <h2 class="fw-semibold mb-3 white-text">¿Qué puedes hacer en Company Analysis?</h2>
+        <p class="mb-4 white-text">Una plataforma diseñada para ayudarte a entender mejor las empresas y sus métricas clave.</p>
+
+        <div class="row g-4 mt-3">
+            <div class="col-md-4">
+                <div class="p-4 border rounded bg-white h-100 shadow-sm">
+                    <h5 class="fw-bold">Explora empresas</h5>
+                    <p class="text-muted small">Accede a datos financieros, ratios y métricas fundamentales de compañías reales.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4 border rounded bg-white h-100 shadow-sm">
+                    <h5 class="fw-bold">Crea tu watchlist</h5>
+                    <p class="text-muted small">Haz seguimiento de tus empresas favoritas y monitoriza su evolución.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-4 border rounded bg-white h-100 shadow-sm">
+                    <h5 class="fw-bold">Aprende análisis fundamental</h5>
+                    <p class="text-muted small">Guías claras y concisas para entender ratios, balances y estados financieros.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EMPIEZA AHORA -->
+<section class="py-5">
+    <div class="container text-center">
+        <h2 class="fw-semibold mb-3 white-text">Empieza ahora</h2>
+        <p class="white-text mb-4">Explora empresas, crea tu watchlist y analiza tus inversiones.</p>
+        <a href="/companies" class="btn btn-primary btn-lg">Explorar empresas</a>
+    </div>
+</section>
+
+<!-- Aviso legal -->
+<section class="py-3">
+    <div class="container text-center">
+        <p class="white-text small mb-0">
+            La información mostrada en esta plataforma es meramente educativa y no constituye una recomendación de inversión.
+        </p>
+    </div>
+</section>
+
+{% endblock %}

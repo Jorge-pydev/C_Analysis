@@ -1,0 +1,132 @@
+body.home-background {
+    background-image: url('/static/img/abstract_background_numeros2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+body.guia-background {
+    background: #0575E6;
+    background: -webkit-linear-gradient(to right, #071d3f, #1a3f6e);
+    background: linear-gradient(to right, #071d3f, #1a3f6e);
+}
+
+.hero-section,
+.que-puedes-hacer,
+.empieza-ahora {
+    background-color: transparent !important;
+}
+
+.white-text { color: white; }
+
+.table-scroll-container {
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.table-scroll-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-scroll-container thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #000000;
+    color: #ffffff;
+}
+
+.table-scroll-container tbody tr {
+    font-size: 14px;
+}
+
+.table-scroll-container tbody td,
+.table-scroll-container thead th {
+    padding: 0.25rem;
+}
+
+.btn-primary {
+    border: 0;
+    --bs-btn-color: #ffffff;
+    --bs-btn-bg: #7970ff;
+    --bs-btn-border-color: #000000;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #b36ff1;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #b36ff1;
+    --bs-btn-disabled-color: #fff;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #7970ff;
+    --bs-btn-border-color: #7970ff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #b36ff1;
+    --bs-btn-hover-border-color: #b36ff1;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #b36ff1;
+    --bs-btn-active-border-color: #b36ff1;
+    --bs-gradient: none;
+}
+
+.star-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #bbb;
+    padding: 0;
+}
+
+.star-btn.filled {
+    color: gold;
+}
+
+
+/* GRID para 5–6 tarjetas por fila */
+.watchlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+    justify-items: center;
+}
+
+/* Tarjetas */
+.small-card {
+    max-width: 200px;
+    font-size: 0.85rem;
+    border-radius: 10px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Encabezado alineado a la izquierda */
+.header-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Contenido centrado */
+.content-center {
+    text-align: center;
+}
+
+/* Animación al eliminar */
+.watchlist-card.fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+td.winner {
+    font-weight: bold;
+    color: #0a7d00 !important;
+}
+
+td.loser {
+    color: #b30000 !important;
+}
+
+td.neutral {
+    color: #555 !important;
+}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-sm" style="width: 420px;">
+        <div class="card-body">
+            <h3 class="text-center mb-4">Crear cuenta</h3>
+
+          {% if msg %}
+            <div class="alert alert-success text-center" role="alert">
+                {{ msg }}
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="alert alert-danger text-center" role="alert">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form action="/auth/register" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre de usuario</label>
+                    <input type="text" class="form-control" name="username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+
+                <button class="btn btn-success w-100" type="submit">Registrarse</button>
+            </form>
+
+            <p class="text-center mt-3">
+                ¿Ya tienes cuenta?
+                <a href="/auth/login">Inicia sesión</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

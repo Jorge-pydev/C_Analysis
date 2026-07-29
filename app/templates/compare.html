@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Comparador de compañías</h2>
+
+    <form method="get" action="/comparador">
+
+        <div class="mb-3">
+            <label class="form-label">Índice</label>
+            <select name="index_id" class="form-select" onchange="this.form.submit()">
+                <option value="">-- Selecciona un índice --</option>
+                {% for idx in indices %}
+                    <option value="{{ idx.id }}" {% if index_id == idx.id %}selected{% endif %}>
+                        {{ idx.name }} ({{ idx.symbol }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        {% if companies %}
+        <div class="row">
+            <div class="col-md-6">
+                <label class="form-label">Empresa A</label>
+                <select name="symbolA" class="form-select">
+                    <option value="">-- Selecciona --</option>
+                    {% for c in companies %}
+                        <option value="{{ c.symbol }}" {% if symbolA == c.symbol %}selected{% endif %}>
+                            {{ c.symbol }} - {{ c.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Empresa B</label>
+                <select name="symbolB" class="form-select">
+                    <option value="">-- Selecciona --</option>
+                    {% for c in companies %}
+                        {% if c.symbol != symbolA %}
+                        <option value="{{ c.symbol }}" {% if symbolB == c.symbol %}selected{% endif %}>
+                            {{ c.symbol }} - {{ c.name }}
+                        </option>
+                        {% endif %}
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <button class="btn btn-primary">Comparar</button>
+        </div>
+        {% endif %}
+
+    </form>
+
+    {% if comparison %}
+    <hr class="my-4">
+
+    <h3 class="mb-4">Resultados</h3>
+
+    {% for block_name, block in comparison.items() %}
+
+        <h4 class="mt-4 text-capitalize">
+            {{ block_name.replace("_", " ") }}
+        </h4>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Fundamental</th>
+                    <th>{{ symbolA }}</th>
+                    <th>{{ symbolB }}</th>
+                    <th>Ganador</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for metric_name, m in block.metrics.items() %}
+                <tr>
+                    <td class="text-capitalize">{{ metric_name.replace("_", " ") }}</td>
+
+                    <!-- Valor A -->
+                    <td class="
+                        {% if m.winner == 'A' %}winner
+                        {% elif m.winner == 'B' %}loser
+                        {% else %}neutral
+                        {% endif %}
+                    ">
+                        {{ render_metric(metric_name, m.a) }}
+                    </td>
+
+                    <!-- Valor B -->
+                    <td class="
+                        {% if m.winner == 'B' %}winner
+                        {% elif m.winner == 'A' %}loser
+                        {% else %}neutral
+                        {% endif %}
+                    ">
+                        {{ render_metric(metric_name, m.b) }}
+                    </td>
+
+                    <!-- Ganador -->
+                    <td>
+                        {% if m.winner == "A" %}
+                            <span class="badge bg-success">{{ symbolA }}</span>
+                        {% elif m.winner == "B" %}
+                            <span class="badge bg-primary">{{ symbolB }}</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Empate</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        <p><strong>Ganador del bloque:</strong>
+            {% if block.winner == "A" %}
+                <span class="badge bg-success">{{ symbolA }}</span>
+            {% elif block.winner == "B" %}
+                <span class="badge bg-primary">{{ symbolB }}</span>
+            {% else %}
+                <span class="badge bg-secondary">Empate</span>
+            {% endif %}
+        </p>
+
+    {% endfor %}
+
+    <h4 class="mt-5">Diferencia porcentual por fundamental</h4>
+    <canvas id="comparisonChart" height="120"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const labels = [];
+        const dataValues = [];
+
+        {% set lower_is_better = [
+            "debt_to_equity",
+            "pe_ratio",
+            "pb_ratio",
+            "ps_ratio"
+        ] %}
+
+        {% for block_name, block in comparison.items() %}
+            {% for metric_name, m in block.metrics.items() %}
+
+                labels.push("{{ metric_name.replace('_', ' ') }}");
+
+                dataValues.push((() => {
+                    const rawA = "{{ m.a if m.a is not none else 0 }}";
+                    const rawB = "{{ m.b if m.b is not none else 0 }}";
+
+                    const a = parseFloat(rawA.replace(/[^0-9.-]/g, "")) || 0;
+                    const b = parseFloat(rawB.replace(/[^0-9.-]/g, "")) || 0;
+
+                    if (b === 0) return 0;
+
+                    let diff = 0;
+
+                    {% if metric_name in lower_is_better %}
+                        diff = ((b - a) / b) * 100;
+                    {% else %}
+                        diff = ((a - b) / b) * 100;
+                    {% endif %}
+
+                    return diff;
+                })());
+
+            {% endfor %}
+        {% endfor %}
+
+        const ctx = document.getElementById('comparisonChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Diferencia porcentual (%)',
+                    data: dataValues,
+                    backgroundColor: dataValues.map(v => v >= 0 ? 'rgba(0, 128, 0, 0.6)' : 'rgba(200, 0, 0, 0.6)'),
+                    borderColor: dataValues.map(v => v >= 0 ? 'green' : 'red'),
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: value => value + '%'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <hr class="my-5">
+
+    {% if conclusions %}
+    <h3>Conclusiones automáticas</h3>
+
+    <h4 class="mt-4">Fortalezas de {{ symbolA }}</h4>
+    <ul>
+        {% for m in conclusions.strengths_A %}
+            <li>{{ m }}</li>
+        {% endfor %}
+    </ul>
+
+    <h4 class="mt-4">Fortalezas de {{ symbolB }}</h4>
+    <ul>
+        {% for m in conclusions.strengths_B %}
+            <li>{{ m }}</li>
+        {% endfor %}
+    </ul>
+
+    {% if conclusions.ties %}
+    <h4 class="mt-4">Métricas empatadas</h4>
+    <ul>
+        {% for m in conclusions.ties %}
+            <li>{{ m }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h3 class="mt-5">Conclusión final</h3>
+    <p>{{ conclusions.final_conclusion }}</p>
+    {% endif %}
+
+    {% endif %}  {# ← ESTE ES EL ENDIF QUE FALTABA #}
+
+</div>
+
+{% endblock %}

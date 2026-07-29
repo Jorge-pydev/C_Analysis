@@ -1,0 +1,501 @@
+{% extends "base.html" %}
+{% block body_class %}home-background{% endblock %}
+{% macro pct_change(emp, ref) %}
+    {% set e = emp | float %}
+    {% set r = ref | float %}
+    {{ ((e - r) / r * 100) if r != 0 else 0 }}
+{% endmacro %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex align-items-center mb-4">
+        <img src="{{ company.logo }}" alt="{{ company.symbol }} logo" class="me-3" style="width: 60px;">
+        <div>
+            <h1 class="h3 mb-1 white-text">{{ company.name }} ({{ company.symbol }})</h1>
+            <p class="white-text mb-0">
+                Sector: {{ company.sector }} · Industria: {{ company.industry }} ·
+                País: {{ company.country }} · Mercado: {{ company.exchange }}
+            </p>
+        </div>
+    </div>
+
+    <!-- COMPANY SNAPSHOT -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+
+            <h4 class="card-title mb-3">Company Snapshot</h4>
+
+            <div class="row text-center">
+
+                <div class="col-md-2 mb-3">
+                    <h6 class="text-muted">Sector</h6>
+                    <p class="h5">{{ company.sector }}</p>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <h6 class="text-muted">Industria</h6>
+                    <p class="h5">{{ company.industry }}</p>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <h6 class="text-muted">País</h6>
+                    <p class="h5">{{ company.country }}</p>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <h6 class="text-muted">Mercado</h6>
+                    <p class="h5">{{ company.exchange }}</p>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <h6 class="text-muted">Market Cap</h6>
+                    <p class="h4">{{ analysis["market_cap"] | marketcap }}</p>
+                </div>
+
+                <div class="col-md-2 mb-3">
+                    <h6 class="text-muted">Revenue</h6>
+                    <p class="h4">{{ analysis["revenue"] | revenue }}</p>
+                </div>
+
+            </div>
+
+            <div class="row text-center mt-4">
+
+                <div class="col-md-4 mb-3">
+                    <h6 class="text-muted">Score Sectorial</h6>
+                    <p class="h4">
+                        <span class="badge
+                            {% if analysis['score_sector'] >= 65 %}
+                                bg-success
+                            {% elif analysis['score_sector'] < 45 %}
+                                bg-danger
+                            {% else %}
+                                bg-secondary
+                            {% endif %}
+                        ">
+                            {{ analysis["score_sector"] | round(1) }}
+                        </span>
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <h6 class="text-muted">Score Indexado</h6>
+                    <p class="h4">
+                        {% if analysis["score_index"] is none %}
+                            <span class="badge bg-secondary">N/A</span>
+                        {% else %}
+                            <span class="badge
+                                {% if analysis['score_index'] >= 65 %}
+                                    bg-success
+                                {% elif analysis['score_index'] < 45 %}
+                                    bg-danger
+                                {% else %}
+                                    bg-secondary
+                                {% endif %}
+                            ">
+                                {{ analysis["score_index"] | round(1) }}
+                            </span>
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <h6 class="text-muted">Score Final</h6>
+                    <p class="h4">
+                        <span class="badge
+                            {% if analysis['score_final'] >= 80 %}
+                                bg-success
+                            {% elif analysis['score_final'] >= 60 %}
+                                bg-primary
+                            {% elif analysis['score_final'] >= 45 %}
+                                bg-secondary
+                            {% else %}
+                                bg-danger
+                            {% endif %}
+                        ">
+                            {{ analysis["score_final"] | round(1) }}
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- INTRODUCCIÓN -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">Resumen de la Empresa</h4>
+            <p class="card-text">
+                {{ company.name }} opera dentro del sector {{ company.sector }} y la industria
+                {{ company.industry }}. A continuación se presenta un análisis comparativo frente a su sector
+                e índice de referencia, junto con una evaluación de valoración, rentabilidad y riesgo.
+            </p>
+        </div>
+    </div>
+
+    <!-- GRÁFICOS DE LÍNEAS -->
+    <div class="row">
+
+    <!-- TARJETA 1: EMPRESA VS SECTOR -->
+    <div class="col-md-6">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Empresa vs Sector (% diferencia)</h4>
+
+                <style>
+                    #chartSector {
+                        max-height: 350px;
+                    }
+                </style>
+
+                <canvas id="chartSector"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- TARJETA 2: EMPRESA VS ÍNDICE -->
+    <div class="col-md-6">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Empresa vs Índice (% diferencia)</h4>
+
+                <style>
+                    #chartIndex {
+                        max-height: 350px;
+                    }
+                </style>
+
+                <canvas id="chartIndex"></canvas>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+
+    {% set lower_is_better = ["pe_ratio", "pb_ratio", "ps_ratio", "debt_to_equity"] %}
+
+    <!-- TABLAS (SECTOR E ÍNDICE) -->
+
+    <!-- CONCLUSIÓN -->
+    <div class="card mb-5">
+        <div class="card-body">
+            <h4>Conclusión</h4>
+            <p>{{ analysis_text }}</p>
+        </div>
+    </div>
+
+</div>
+<!-- TABLA EMPRESA VS SECTOR -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">Comparativa Empresa vs Sector</h4>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Empresa</th>
+                            <th>Sector</th>
+                            <th>Diferencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for metric in [
+                            "pe_ratio", "pb_ratio", "ps_ratio",
+                            "roe", "roa", "profit_margin",
+                            "operating_margin", "gross_margin", "ebitda_margin",
+                            "quick_ratio", "current_ratio", "debt_to_equity"
+                        ] %}
+                        <tr>
+                            <td>{{ metric.replace("_", " ") | title }}</td>
+
+                            <!-- Empresa -->
+                            <td>
+                                {% if metric == "pe_ratio" %} {{ analysis[metric] | pe }}
+                                {% elif metric == "pb_ratio" %} {{ analysis[metric] | pb }}
+                                {% elif metric == "ps_ratio" %} {{ analysis[metric] | ps }}
+
+                                {% elif metric == "roe" %} {{ analysis[metric] | roe }}
+                                {% elif metric == "roa" %} {{ analysis[metric] | roa }}
+                                {% elif metric == "profit_margin" %} {{ analysis[metric] | profit }}
+                                {% elif metric == "operating_margin" %} {{ analysis[metric] | operating }}
+                                {% elif metric == "gross_margin" %} {{ analysis[metric] | gross }}
+                                {% elif metric == "ebitda_margin" %} {{ analysis[metric] | ebitda }}
+
+                                {% elif metric == "quick_ratio" %} {{ analysis[metric] | quick }}
+                                {% elif metric == "current_ratio" %} {{ analysis[metric] | current }}
+                                {% elif metric == "debt_to_equity" %} {{ analysis[metric] | debt }}
+
+                                {% else %} {{ analysis[metric] }}
+                                {% endif %}
+                            </td>
+
+                            <!-- Sector -->
+                            <td>
+                                {% if metric == "pe_ratio" %} {{ analysis["sector_" + metric] | pe }}
+                                {% elif metric == "pb_ratio" %} {{ analysis["sector_" + metric] | pb }}
+                                {% elif metric == "ps_ratio" %} {{ analysis["sector_" + metric] | ps }}
+
+                                {% elif metric == "roe" %} {{ analysis["sector_" + metric] | roe }}
+                                {% elif metric == "roa" %} {{ analysis["sector_" + metric] | roa }}
+                                {% elif metric == "profit_margin" %} {{ analysis["sector_" + metric] | profit }}
+                                {% elif metric == "operating_margin" %} {{ analysis["sector_" + metric] | operating }}
+                                {% elif metric == "gross_margin" %} {{ analysis["sector_" + metric] | gross }}
+                                {% elif metric == "ebitda_margin" %} {{ analysis["sector_" + metric] | ebitda }}
+
+                                {% elif metric == "quick_ratio" %} {{ analysis["sector_" + metric] | quick }}
+                                {% elif metric == "current_ratio" %} {{ analysis["sector_" + metric] | current }}
+                                {% elif metric == "debt_to_equity" %} {{ analysis["sector_" + metric] | debt }}
+
+                                {% else %} {{ analysis["sector_" + metric] }}
+                                {% endif %}
+                            </td>
+
+                            <!-- Diferencia -->
+                            <td>
+                                {% if analysis[metric] is not none and analysis["sector_" + metric] is not none %}
+                                    {% set value_company = analysis[metric] | float %}
+                                    {% set value_sector = analysis["sector_" + metric] | float %}
+                                    {% set diff = value_company - value_sector %}
+
+                                    {% if metric in lower_is_better %}
+                                        {% if diff < 0 %}
+                                            <span class="text-success">{{ diff | round(2) }}</span>
+                                        {% elif diff > 0 %}
+                                            <span class="text-danger">+{{ diff | round(2) }}</span>
+                                        {% else %}
+                                            <span class="text-muted">0</span>
+                                        {% endif %}
+                                    {% else %}
+                                        {% if diff > 0 %}
+                                            <span class="text-success">+{{ diff | round(2) }}</span>
+                                        {% elif diff < 0 %}
+                                            <span class="text-danger">{{ diff | round(2) }}</span>
+                                        {% else %}
+                                            <span class="text-muted">0</span>
+                                        {% endif %}
+                                    {% endif %}
+
+                                {% else %}
+                                    <span class="text-muted">—</span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLA EMPRESA VS ÍNDICE -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">Comparativa Empresa vs Índice</h4>
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Empresa</th>
+                            <th>Índice</th>
+                            <th>Diferencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for metric in [
+                            "pe_ratio", "pb_ratio", "ps_ratio",
+                            "roe", "roa", "profit_margin",
+                            "operating_margin", "gross_margin", "ebitda_margin",
+                            "quick_ratio", "current_ratio", "debt_to_equity"
+                        ] %}
+                        <tr>
+                            <td>{{ metric.replace("_", " ") | title }}</td>
+
+                            <!-- Empresa -->
+                            <td>
+                                {% if metric == "pe_ratio" %} {{ analysis[metric] | pe }}
+                                {% elif metric == "pb_ratio" %} {{ analysis[metric] | pb }}
+                                {% elif metric == "ps_ratio" %} {{ analysis[metric] | ps }}
+
+                                {% elif metric == "roe" %} {{ analysis[metric] | roe }}
+                                {% elif metric == "roa" %} {{ analysis[metric] | roa }}
+                                {% elif metric == "profit_margin" %} {{ analysis[metric] | profit }}
+                                {% elif metric == "operating_margin" %} {{ analysis[metric] | operating }}
+                                {% elif metric == "gross_margin" %} {{ analysis[metric] | gross }}
+                                {% elif metric == "ebitda_margin" %} {{ analysis[metric] | ebitda }}
+
+                                {% elif metric == "quick_ratio" %} {{ analysis[metric] | quick }}
+                                {% elif metric == "current_ratio" %} {{ analysis[metric] | current }}
+                                {% elif metric == "debt_to_equity" %} {{ analysis[metric] | debt }}
+
+                                {% else %} {{ analysis[metric] }}
+                                {% endif %}
+                            </td>
+
+                            <!-- Índice -->
+                            <td>
+                                {% if metric == "pe_ratio" %} {{ analysis["index_" + metric] | pe }}
+                                {% elif metric == "pb_ratio" %} {{ analysis["index_" + metric] | pb }}
+                                {% elif metric == "ps_ratio" %} {{ analysis["index_" + metric] | ps }}
+
+                                {% elif metric == "roe" %} {{ analysis["index_" + metric] | roe }}
+                                {% elif metric == "roa" %} {{ analysis["index_" + metric] | roa }}
+                                {% elif metric == "profit_margin" %} {{ analysis["index_" + metric] | profit }}
+                                {% elif metric == "operating_margin" %} {{ analysis["index_" + metric] | operating }}
+                                {% elif metric == "gross_margin" %} {{ analysis["index_" + metric] | gross }}
+                                {% elif metric == "ebitda_margin" %} {{ analysis["index_" + metric] | ebitda }}
+
+                                {% elif metric == "quick_ratio" %} {{ analysis["index_" + metric] | quick }}
+                                {% elif metric == "current_ratio" %} {{ analysis["index_" + metric] | current }}
+                                {% elif metric == "debt_to_equity" %} {{ analysis["index_" + metric] | debt }}
+
+                                {% else %} {{ analysis["index_" + metric] }}
+                                {% endif %}
+                            </td>
+
+                            <!-- Diferencia -->
+                            <td>
+                                {% if analysis[metric] is not none and analysis["index_" + metric] is not none %}
+                                    {% set value_company = analysis[metric] | float %}
+                                    {% set value_index = analysis["index_" + metric] | float %}
+                                    {% set diff = value_company - value_index %}
+
+                                    {% if metric in lower_is_better %}
+                                        {% if diff < 0 %}
+                                            <span class="text-success">{{ diff | round(2) }}</span>
+                                        {% elif diff > 0 %}
+                                            <span class="text-danger">+{{ diff | round(2) }}</span>
+                                        {% else %}
+                                            <span class="text-muted">0</span>
+                                        {% endif %}
+                                    {% else %}
+                                        {% if diff > 0 %}
+                                            <span class="text-success">+{{ diff | round(2) }}</span>
+                                        {% elif diff < 0 %}
+                                            <span class="text-danger">{{ diff | round(2) }}</span>
+                                        {% else %}
+                                            <span class="text-muted">0</span>
+                                        {% endif %}
+                                    {% endif %}
+
+                                {% else %}
+                                    <span class="text-muted">—</span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+/* GRÁFICO 1 — EMPRESA VS SECTOR */
+new Chart(document.getElementById('chartSector'), {
+    type: 'line',
+    data: {
+        labels: [
+            "ROE",
+            "Margen Neto",
+            "Margen Operativo",
+            "PER",
+            "Liquidez",
+            "Endeudamiento"
+        ],
+        datasets: [
+            {
+                label: "{{ company.symbol }}",
+                borderColor: "orange",
+                backgroundColor: "rgba(255,165,0,0.2)",
+                tension: 0.3,
+                data: [
+                    {{ pct_change(analysis['roe'], analysis['sector_roe']) }},
+                    {{ pct_change(analysis['profit_margin'], analysis['sector_profit_margin']) }},
+                    {{ pct_change(analysis['operating_margin'], analysis['sector_operating_margin']) }},
+                    {{ pct_change(analysis['pe_ratio'], analysis['sector_pe_ratio']) }},
+                    {{ pct_change(analysis['current_ratio'], analysis['sector_current_ratio']) }},
+                    {{ pct_change(analysis['debt_to_equity'], analysis['sector_debt_to_equity']) }}
+                ]
+            },
+            {
+                label: "Sector",
+                borderColor: "purple",
+                backgroundColor: "rgba(128,0,128,0.2)",
+                tension: 0.3,
+                data: [0, 0, 0, 0, 0, 0]
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: false,
+                title: { display: true, text: "% diferencia vs sector" }
+            }
+        }
+    }
+});
+
+
+/* GRÁFICO 2 — EMPRESA VS ÍNDICE */
+new Chart(document.getElementById('chartIndex'), {
+    type: 'line',
+    data: {
+        labels: [
+            "ROE",
+            "Margen Neto",
+            "Margen Operativo",
+            "PER",
+            "Liquidez",
+            "Endeudamiento"
+        ],
+        datasets: [
+            {
+                label: "{{ company.symbol }}",
+                borderColor: "orange",
+                backgroundColor: "rgba(255,165,0,0.2)",
+                tension: 0.3,
+                data: [
+                    {{ pct_change(analysis['roe'], analysis['index_roe']) }},
+                    {{ pct_change(analysis['profit_margin'], analysis['index_profit_margin']) }},
+                    {{ pct_change(analysis['operating_margin'], analysis['index_operating_margin']) }},
+                    {{ pct_change(analysis['pe_ratio'], analysis['index_pe_ratio']) }},
+                    {{ pct_change(analysis['current_ratio'], analysis['index_current_ratio']) }},
+                    {{ pct_change(analysis['debt_to_equity'], analysis['index_debt_to_equity']) }}
+                ]
+            },
+            {
+                label: "Índice",
+                borderColor: "blue",
+                backgroundColor: "rgba(0,0,255,0.2)",
+                tension: 0.3,
+                data: [0, 0, 0, 0, 0, 0]
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: false,
+                title: { display: true, text: "% diferencia vs índice" }
+            }
+        }
+    }
+});
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:15
+    container_name: companyanalysis-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: RM750X
+      POSTGRES_DB: company_analysis
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: companyanalysis-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - db
+    command: >
+      bash -c "
+        python -m scripts.create_tables &&
+        python -m scripts.sync_index_from_json &&
+        python -m scripts.sync_fundamentals &&
+        python -m scripts.etl_analysis &&
+        python -m scripts.create_admin &&
+        uvicorn app.main:app --host 0.0.0.0 --port 8000
+      "
+
+
+volumes:
+  postgres_data:

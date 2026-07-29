@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% block body_class %}guia-background{% endblock %}
+
+{% block content %}
+
+<section id="guia" class="py-5">
+    <div class="container">
+
+        <!-- Encabezado -->
+        <div class="text-center mb-5">
+            <div class="d-inline-flex align-items-center mb-3">
+                <span class="me-2" style="font-size: 2rem; color: #0d6efd;">📊</span>
+                <h2 class="fw-bold m-0 white-text">Aprende a interpretar los datos de una empresa</h2>
+            </div>
+            <p class="fs-5 white-text">
+                Una explicación clara y visual de las métricas más importantes del análisis fundamental.
+            </p>
+        </div>
+
+        <!-- CATEGORÍA: VALORACIÓN-->
+        <div class="mb-4">
+            <h4 class="fw-bold mb-3 white-text">
+                <span style="font-size: 1.5rem;">💲</span>
+                Valoración
+            </h4>
+
+            <div class="row g-4">
+
+                <!-- Market Cap -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">🏢</span>
+                                <h5 class="card-title fw-bold mb-0">Market Cap</h5>
+                            </div>
+                            <p class="card-text">Valor total de la empresa según el mercado.</p>
+                            <p class="text-muted small">Tip: Se usa para clasificar empresas por tamaño.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Precio de la acción × Acciones en circulación</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P/E Ratio -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">📈</span>
+                                <h5 class="card-title fw-bold mb-0">P/E Ratio</h5>
+                            </div>
+                            <p class="card-text">Relación entre el precio de la acción y el beneficio por acción.</p>
+                            <p class="text-muted small">Tip: Un valor alto suele reflejar expectativas de crecimiento.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Precio de la acción ÷ Beneficio por acción (EPS)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P/B Ratio -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">📘</span>
+                                <h5 class="card-title fw-bold mb-0">P/B Ratio</h5>
+                            </div>
+                            <p class="card-text">Compara el precio de la acción con el valor contable por acción.</p>
+                            <p class="text-muted small">Tip: Útil en sectores con activos tangibles.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Precio de la acción ÷ Valor contable por acción</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- P/S Ratio -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">📗</span>
+                                <h5 class="card-title fw-bold mb-0">P/S Ratio</h5>
+                            </div>
+                            <p class="card-text">Relación entre el precio de la acción y los ingresos por acción.</p>
+                            <p class="text-muted small">Tip: Muy usado en empresas con márgenes bajos.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Precio de la acción ÷ Ingresos por acción</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CATEGORÍA: RENTABILIDAD -->
+        <div class="mb-4">
+            <h4 class="fw-bold mb-3  white-text">
+                <span style="font-size: 1.5rem;">⚡</span>
+                Rentabilidad
+            </h4>
+
+            <div class="row g-4">
+
+                <!-- Ingresos -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">💵</span>
+                                <h5 class="card-title fw-bold mb-0">Ingresos</h5>
+                            </div>
+                            <p class="card-text">Cantidad total de dinero que la empresa genera por sus ventas.</p>
+                            <p class="text-muted small">Tip: Es la primera línea del estado de resultados.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Ingresos totales reportados</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROE -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">🎯</span>
+                                <h5 class="card-title fw-bold mb-0">ROE</h5>
+                            </div>
+                            <p class="card-text">Rentabilidad generada sobre el capital propio.</p>
+                            <p class="text-muted small">Tip: Un ROE alto refleja eficiencia.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Beneficio neto ÷ Patrimonio neto</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROA -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">🧠</span>
+                                <h5 class="card-title fw-bold mb-0">ROA</h5>
+                            </div>
+                            <p class="card-text">Rentabilidad generada por los activos totales.</p>
+                            <p class="text-muted small">Tip: Útil para comparar eficiencia entre empresas.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Beneficio neto ÷ Activos totales</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Margen neto -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">💰</span>
+                                <h5 class="card-title fw-bold mb-0">Margen neto</h5>
+                            </div>
+                            <p class="card-text">Porcentaje de ingresos que se convierte en beneficio final.</p>
+                            <p class="text-muted small">Tip: Un margen alto indica buena gestión de costes.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Beneficio neto ÷ Ingresos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Margen operativo -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">⚙️</span>
+                                <h5 class="card-title fw-bold mb-0">Margen operativo</h5>
+                            </div>
+                            <p class="card-text">Rentabilidad del negocio principal antes de impuestos e intereses.</p>
+                            <p class="text-muted small">Tip: Refleja la eficiencia operativa real.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Beneficio operativo ÷ Ingresos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Margen bruto -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">📦</span>
+                                <h5 class="card-title fw-bold mb-0">Margen bruto</h5>
+                            </div>
+                            <p class="card-text">Beneficio tras descontar el coste directo de producción.</p>
+                            <p class="text-muted small">Tip: Importante para entender la estructura de costes.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> (Ingresos − Coste de ventas) ÷ Ingresos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EBITDA Margin -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">📊</span>
+                                <h5 class="card-title fw-bold mb-0">Margen EBITDA</h5>
+                            </div>
+                            <p class="card-text">Rentabilidad operativa antes de depreciaciones e impuestos.</p>
+                            <p class="text-muted small">Tip: Facilita comparar empresas con estructuras distintas.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> EBITDA ÷ Ingresos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rentabilidad por dividendo -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">📤</span>
+                                <h5 class="card-title fw-bold mb-0">Rentabilidad por dividendo</h5>
+                            </div>
+                            <p class="card-text">Rentabilidad anual que recibe el accionista vía dividendos.</p>
+                            <p class="text-muted small">Tip: Útil para comparar empresas que reparten dividendos.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Dividendo anual por acción ÷ Precio de la acción</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CATEGORÍA: LIQUIDEZ -->
+        <div class="mb-4">
+            <h4 class="fw-bold mb-3 white-text">
+                <span style="font-size: 1.5rem;">💧</span>
+                Liquidez
+            </h4>
+
+            <div class="row g-4">
+
+                <!-- Quick Ratio -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">⚡</span>
+                                <h5 class="card-title fw-bold mb-0">Quick Ratio</h5>
+                            </div>
+                            <p class="card-text">Capacidad de pagar deudas inmediatas sin depender del inventario.</p>
+                            <p class="text-muted small">Tip: Un valor cercano a 1 suele ser razonable.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> (Activos corrientes − Inventario) ÷ Pasivos corrientes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Ratio -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">📘</span>
+                                <h5 class="card-title fw-bold mb-0">Current Ratio</h5>
+                            </div>
+                            <p class="card-text">Capacidad de pagar todas las deudas a corto plazo.</p>
+                            <p class="text-muted small">Tip: Un valor superior a 1 indica buena liquidez.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Activos corrientes ÷ Pasivos corrientes</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CATEGORÍA: SOLVENCIA -->
+        <div class="mb-4">
+            <h4 class="fw-bold mb-3 white-text">
+                <span style="font-size: 1.5rem;">🏛</span>
+                Solvencia
+            </h4>
+
+            <div class="row g-4">
+
+                <!-- Debt to Equity -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="me-2" style="font-size: 1.5rem;">🧱</span>
+                                <h5 class="card-title fw-bold mb-0">Debt to Equity</h5>
+                            </div>
+                            <p class="card-text">Relación entre la deuda total y el patrimonio neto.</p>
+                            <p class="text-muted small">Tip: Un valor alto implica más riesgo, según el sector.</p>
+                            <p class="text-muted small"><strong>Cálculo:</strong> Deuda total ÷ Patrimonio neto</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

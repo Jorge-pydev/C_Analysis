@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Panel de Administración</h2>
+    <p class="text-muted">Acceso exclusivo para administradores</p>
+
+    <hr>
+
+    <!--GESTIÓN DE USUARIOS-->
+    <h3>Usuarios</h3>
+
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Usuario</th>
+                <th>Admin</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.username }}</td>
+                <td>
+                    {% if u.is_admin %}
+                        <span class="badge bg-success">Sí</span>
+                    {% else %}
+                        <span class="badge bg-secondary">No</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if u.username != 'admin@example.com'%}
+                        <form method="post" action="/admin/users/toggle_admin/{{ u.id }}" style="display:inline;">
+                            <button class="btn btn-sm btn-warning">Cambiar rol</button>
+                        </form>
+
+                        <form method="post" action="/admin/users/delete/{{ u.id }}" style="display:inline;">
+                            <button class="btn btn-sm btn-danger">Eliminar</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+
+    <!--ACTUALIZAR ÍNDICE (BETA)-->
+    <h3>Actualizar Índices (BETA)</h3>
+
+    <p class="text-muted">
+        Esta función está en fase beta. Actualiza los datos del índice usando YahooQuery.
+    </p>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Símbolo</th>
+                <th>Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for idx in indices %}
+            <tr>
+                <td>{{ idx.id }}</td>
+                <td>{{ idx.name }}</td>
+                <td>{{ idx.symbol }}</td>
+                <td>
+                    <form method="post" action="/admin/update-index/{{ idx.id }}">
+                        <button class="btn btn-primary btn-sm">Actualizar (BETA)</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

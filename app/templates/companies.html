@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block body_class %}guia-background{% endblock %}
+{% block title %}Explorar Compañías — Company Analysis{% endblock %}
+
+{% block content %}
+
+<script src="/static/js/watchlist.js"></script>
+
+<section class="py-5">
+    <div class="container">
+
+        <!-- TÍTULO GENERAL -->
+        <h1 class="fw-bold mb-4 text-center white-text">Explorar Compañías</h1>
+
+        <!-- TEXTO EXPLICATIVO -->
+        <p class="text-center white-text mb-5" style="font-size: 0.95rem;">
+            Consulta las compañías pertenecientes a cada índice, añade tus favoritas a la watchlist
+            con la estrella y accede al análisis completo con el botón <strong>CA</strong>.
+        </p>
+
+        <!-- Título + Selector de índice -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold m-0 white-text">Compañías del índice</h2>
+
+            <form action="/companies" method="get" class="d-flex" style="max-width: 260px;">
+                <select name="index_id" class="form-select">
+                    <option value="">Selecciona un índice</option>
+
+                    {% for idx in indices %}
+                        <option value="{{ idx.id }}"
+                            {% if selected_index == idx.id %}selected{% endif %}>
+                            {{ idx.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button class="btn btn-primary ms-2">Buscar</button>
+            </form>
+        </div>
+
+        {% if companies %}
+        <!-- Tabla de compañías -->
+        <div class="table-scroll-container shadow-sm rounded">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center"></th>
+                        <th class="text-center"></th>
+                        <th class="text-center">Ticker</th>
+                        <th class="text-center">Nombre</th>
+                        <th class="text-center">Sector</th>
+                        <th class="text-center">Industria</th>
+                        <th class="text-center">País</th>
+                        <th class="text-center">Exchange</th>
+                        <th class="text-center" style="min-width: 110px;">Market Cap</th>
+                        <th class="text-center">Ingresos</th>
+                        <th class="text-center"></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for company in companies %}
+                    <tr>
+
+                        <!-- Logo -->
+                        <td class="text-center">
+                            <img src="{{ company.logo_url }}" alt="{{ company.ticker }} logo"
+                                 style="height: 20px; width: 20px; object-fit: contain;">
+                        </td>
+
+                        <td></td>
+
+                        <!-- Ticker -->
+                        <td class="fw-bold text-center">{{ company.ticker }}</td>
+
+                        <!-- Nombre -->
+                        <td class="text-center">{{ company.name }}</td>
+
+                        <!-- Sector -->
+                        <td class="text-center">{{ company.sector }}</td>
+
+                        <!-- Industria -->
+                        <td class="text-center">{{ company.industry }}</td>
+
+                        <!-- País -->
+                        <td class="text-center">{{ company.country }}</td>
+
+                        <!-- Exchange -->
+                        <td class="text-center">{{ company.exchange }}</td>
+
+                        <!-- Market Cap -->
+                        <td class="text-center">{{ company.market_cap or "—" }}</td>
+
+                        <!-- Ingresos -->
+                        <td class="text-center">{{ company.revenue or "—" }}</td>
+
+                        <!-- Botón Company Analysis -->
+                        <td class="text-center">
+                            <a href="/company/{{ company.id }}" class="btn btn-sm btn-primary">
+                                CA
+                            </a>
+                        </td>
+
+                        <!-- Estrella Watchlist (versión JS) -->
+                        <td class="text-center">
+                            {% if current_user %}
+                                <button
+                                    class="star-btn {% if company.in_watchlist %}filled{% endif %}"
+                                    data-symbol="{{ company.ticker }}"
+                                    data-inwatchlist="{{ company.in_watchlist }}"
+                                >
+                                    {% if company.in_watchlist %}★{% else %}☆{% endif %}
+                                </button>
+                            {% else %}
+                                <a href="/auth/login" class="star-btn">☆</a>
+                            {% endif %}
+                        </td>
+
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+        {% else %}
+            <p class="text-muted mt-3">
+                Selecciona un índice para ver las compañías asociadas.
+            </p>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

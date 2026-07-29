@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block body_class %}guia-background{% endblock %}
+
+{% block content %}
+<div id="watchlist-container" class="container py-5">
+
+    <!-- INTRO -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold white-text">Mi Watchlist</h1>
+        <p class="white-text" style="font-size: 1.1rem;">
+            Seguimiento rápido de tus empresas favoritas, con métricas clave y noticias recientes.
+        </p>
+    </div>
+
+    {% if companies_data %}
+        <div id="watchlist-grid" class="watchlist-grid">
+
+            {% for item in companies_data %}
+                {% set c = item.company %}
+                {% set f = item.fundamentals %}
+
+                <div class="watchlist-card" id="card-{{ c.symbol }}">
+                    <div class="card shadow-sm border-0 p-3 small-card">
+
+                        <!-- Encabezado -->
+                        <div class="header-left mb-2">
+                            {% if c.logo %}
+                                <img src="{{ c.logo }}"
+                                     alt="{{ c.symbol }} logo"
+                                     class="me-2"
+                                     style="width: 28px; height: 28px; object-fit: contain;">
+                            {% endif %}
+                            <div>
+                                <h6 class="mb-0 fw-bold">{{ c.symbol }}</h6>
+                                <small class="text-muted">{{ c.name }}</small>
+                            </div>
+                        </div>
+
+                        <!-- Contenido centrado -->
+                        <div class="content-center">
+
+                            <p class="text-muted mb-2" style="font-size: 0.8rem;">
+                                {{ c.sector }} — {{ c.industry }}
+                            </p>
+
+                            <div class="small text-muted">
+                                <div><strong>Market Cap:</strong> {{ f.market_cap | marketcap }}</div>
+                                <div><strong>P/E:</strong> {{ f.pe_ratio | pe }}</div>
+                                <div><strong>Div. Yield:</strong> {{ f.dividend_yield | divyield }}</div>
+                            </div>
+
+                            <div class="mt-3">
+                                <a href="/company/{{ c.id }}" class="btn btn-sm btn-primary w-100">
+                                    Ver análisis
+                                </a>
+                            </div>
+
+                            <button
+                                class="btn btn-sm btn-danger w-100 mt-3 delete-btn"
+                                data-symbol="{{ c.symbol }}">
+                                Eliminar
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        <p class="white-text text-center">Tu watchlist está vacía.</p>
+    {% endif %}
+
+</div>
+
+
+<!-- SECCIÓN DE NOTICIAS -->
+<section class="py-5 bg-light mt-5">
+    <div class="container">
+
+        <h2 class="fw-bold mb-4">Noticias relacionadas</h2>
+
+        {% if news %}
+            <div class="list-group">
+
+                {% for n in news[:6] %}
+                    <a href="{{ n.url }}" target="_blank" class="list-group-item list-group-item-action py-3">
+
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1 fw-bold">{{ n.title }}</h6>
+                            <small class="text-muted">{{ n.published_at }}</small>
+                        </div>
+
+                        <p class="mb-1 text-muted">{{ n.summary }}</p>
+
+                        <small class="text-primary">Fuente: {{ n.source }}</small>
+
+                    </a>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <p class="text-muted">No hay noticias disponibles en este momento.</p>
+        {% endif %}
+
+    </div>
+</section>
+
+<script src="/static/js/watchlist_page.js"></script>
+
+{% endblock %}
