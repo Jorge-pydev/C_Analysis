@@ -152,7 +152,7 @@ C_Analysis/
 >
 >Frontend dashboard: http://localhost:8000
 >
->Admin panel: http://localhost:8000/admin
+>Admin panel:  (admin@example.com / admin1234)
 
 ## Running Tests (still not completely implemented)
 >bash:
