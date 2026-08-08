@@ -138,7 +138,7 @@ C_Analysis/
 > 
 >cd C_Analysis
 2. Create environment variables
->Change the .env with your PosgreSQL info:
+>Create the .env with your PosgreSQL info:
 > 
 >DATABASE_URL=postgresql://user:password@db:5432/c_analysis
 > 
