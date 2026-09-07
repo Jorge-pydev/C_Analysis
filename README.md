@@ -1,6 +1,6 @@
-# C_Analysis — Business Analysis Platform (FastAPI + PostgreSQL + Docker)
+# Company Analysis — Business Analysis Platform (FastAPI + PostgreSQL + Docker)
 
-C_Analysis is a complete business analysis platform featuring **data pipelines**, validation, cleaning, REST APIs built with **FastAPI**, **JWT authentication**, role-based permissions, an **admin panel**, interactive visualizations with **Chart.js**, and a **PostgreSQL** database.
+Company Analysis is a complete business analysis platform featuring **data pipelines**, validation, cleaning, REST APIs built with **FastAPI**, **JWT authentication**, role-based permissions, an **admin panel**, interactive visualizations with **Chart.js**, and a **PostgreSQL** database.
 
 The project includes a modular backend, integrated frontend, automated tests with **Pytest**, and full deployment using **Docker Compose**.
 
